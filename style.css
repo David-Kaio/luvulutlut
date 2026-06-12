@@ -216,14 +216,14 @@ footer { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 50px 0 
 
   .polaroid img,
   .polaroid.feature img {
-    height: auto !important;
-    min-height: 0;
-    aspect-ratio: 4 / 5;
+    height: clamp(320px, 118vw, 460px) !important;
+    min-height: 320px;
     object-fit: cover;
   }
 
   .polaroid.feature img {
-    aspect-ratio: 3 / 4;
+    height: clamp(380px, 125vw, 520px) !important;
+    min-height: 380px;
   }
 
   .spotify-card iframe {

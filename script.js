@@ -38,12 +38,23 @@ updateLoveCounter();
 setInterval(updateLoveCounter, 1000);
 
 const revealElements = document.querySelectorAll('.section-reveal');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add('visible');
-  });
-}, { threshold: 0.15 });
-revealElements.forEach(el => observer.observe(el));
+
+function showRevealElements() {
+  revealElements.forEach(el => el.classList.add('visible'));
+}
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+
+  revealElements.forEach(el => observer.observe(el));
+  window.addEventListener('load', () => setTimeout(showRevealElements, 1200), { once: true });
+} else {
+  showRevealElements();
+}
 
 const heartButton = document.getElementById('heartButton');
 const finalMessage = document.getElementById('finalMessage');
